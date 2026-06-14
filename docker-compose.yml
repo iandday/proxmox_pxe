@@ -1,0 +1,21 @@
+services:
+  pixiecore:
+    image: pixiecore/pixiecore:master
+    container_name: pxe-pixiecore
+    network_mode: host
+    volumes:
+      - ./pixiecore:/data
+    command: >
+      boot /data/vmlinuz /data/initrd.img
+      --cmdline="initrd=initrd.img vga=791 video=vesafb:ywrap,mtrr ramdisk_size=16777216 rw quiet proxmox-start-auto-installer"
+    restart: unless-stopped
+
+  webserver:
+    image: nginx:alpine
+    container_name: pxe-webserver
+    ports:
+      - 8080:80
+    volumes:
+      - ./nginx:/usr/share/nginx/html
+      - ./conf/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped

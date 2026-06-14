@@ -1,0 +1,36 @@
+[global]
+keyboard = "en-us"
+country = "us"
+timezone = "America/New_York"
+fqdn = "test.local"
+# password
+root_password_hashed = "$6$3yvsaQGlJTA/HOuj$jcOjfEpgfQ/sV2YZoXwaDRV/RQwkfWUKSUoq8Co4qHEkGepKZ4N2k.h9pf/PMtY6S4D0mP1OYIfh/89ZuGCy51"
+mailto = "admin@yourdomain.com"
+reboot_on_error = false
+root-ssh-keys = [""]
+
+[network]
+source = "from-dhcp"
+# Alternatively, hardcode static IP layout:
+# source = "manual"
+# ip = "10.0.10.50/24"
+# gateway = "10.0.10.1"
+# dns = "1.1.1.1"
+
+#[network.interface-name-pinning]
+#enabled = true
+
+#[network.interface-name-pinning.mapping]
+#"24:8a:07:1e:05:bc" = "lan0"
+#"24:8a:07:1e:05:bd" = "lan1"
+#"b4:2e:99:ac:ad:b4" = "mgmt"
+
+[disk-setup]
+filesystem = "ext4"
+disk-list = ["sda"]
+
+[first-boot]
+source = "from-url"
+url = "http://10.168.1.7:8080/first_boot.sh"
+ordering = "fully-up"
+
